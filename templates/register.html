@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Реєстрація</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label>Username</label>
+        <input type="text" name="username" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Password</label>
+        <input type="password" name="password" class="form-control" required>
+        <small class="text-muted">Мін. 8 символів, великі/малі літери, цифра, спецсимвол.</small>
+    </div>
+    <div class="mb-3">
+        <label>Captcha: Скільки буде {{ captcha_q }}?</label>
+        <input type="number" name="captcha" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Зареєструватися</button>
+    <a href="{{ url_for('login') }}">Вже є акаунт?</a>
+</form>
+{% endblock %}

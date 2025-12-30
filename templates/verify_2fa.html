@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Двохфакторна аутентифікація</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label>Введіть код з додатку</label>
+        <input type="text" name="code" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Підтвердити</button>
+</form>
+{% endblock %}

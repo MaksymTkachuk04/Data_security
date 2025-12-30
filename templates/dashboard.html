@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Привіт, {{ user.username }}!</h1>
+<p>Статус 2FA: <strong>{{ 'Включено' if user.two_factor_enabled else 'Виключено' }}</strong></p>
+
+<a href="{{ url_for('setup_2fa') }}" class="btn btn-warning">Налаштувати 2FA</a>
+<a href="{{ url_for('toggle_2fa') }}" class="btn btn-secondary">
+    {{ 'Виключити' if user.two_factor_enabled else 'Включити' }} 2FA
+</a>
+<a href="{{ url_for('logout') }}" class="btn btn-danger">Вийти</a>
+{% endblock %}

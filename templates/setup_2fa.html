@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Налаштування 2FA</h2>
+<p>Відскануйте QR-код у Google Authenticator:</p>
+<img src="data:image/png;base64, {{ qr_code }}" alt="QR Code">
+<p>Або введіть секретний код: {{ secret }}</p>
+<a href="{{ url_for('dashboard') }}">Назад</a>
+{% endblock %}
